@@ -46,3 +46,5 @@ with open(PATH, "w", encoding="utf-8", newline="") as fh:
     fh.write(after)
 
 print("Inserted script tag: %d -> %d bytes" % (len(before), len(after)))
+
+# run-1
