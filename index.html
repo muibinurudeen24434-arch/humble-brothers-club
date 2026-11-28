@@ -127,18 +127,6 @@ p,li{text-wrap:pretty}
 .intro,.values,.gallery{border-top:1px solid rgba(11,31,51,.06)}
 .section-head{max-width:720px;margin:0 auto clamp(40px,5vw,64px);text-align:center}
 .section-head.left{text-align:left;margin-inline:0}
-.eyebrow{
-  display:inline-flex;align-items:center;gap:12px;
-  font-size:.78rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
-  color:var(--primary);margin-bottom:18px;
-}
-.eyebrow::before{content:"";width:34px;height:1px;background:var(--gold)}
-.section-head.center .eyebrow::after{content:"";width:34px;height:1px;background:var(--gold)}
-.eyebrow.on-dark{color:var(--gold-light)}
-.eyebrow::before{transform-origin:left;transition:transform .7s var(--ease-out) .12s}
-.section-head.center .eyebrow::after{transform-origin:right;transition:transform .7s var(--ease-out) .12s}
-html.js .section-head.reveal:not(.in) .eyebrow::before,
-html.js .section-head.reveal:not(.in) .eyebrow::after{transform:scaleX(0)}
 h2.section-title{font-size:clamp(1.9rem,3.6vw,2.85rem);letter-spacing:-.01em}
 .section-title em{font-style:italic;color:var(--primary)}
 .on-dark h2.section-title, h2.section-title.on-dark{color:#fff}
@@ -414,9 +402,8 @@ h1.hero-title .thin{display:block;font-size:.38em;font-weight:500;letter-spacing
 .hero-card{
   position:absolute;left:clamp(-40px,-4vw,-64px);bottom:-40px;width:min(46%,220px);
   border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-lg);border:0;
-  transition:transform .35s var(--ease-out);background:var(--cream);
+  background:var(--cream);
 }
-.hero-card:hover{transform:translateY(-4px)}
 .hero-card img{width:100%;height:176px;object-fit:contain;object-position:center;background:#fff;padding:18px 18px 6px}
 .hero-card figcaption{background:#fff;color:var(--ink);font-size:.6rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;padding:0 12px 14px;display:flex;align-items:center;justify-content:center;gap:8px}
 .hero-badge{
@@ -452,9 +439,9 @@ h1.hero-title .thin{display:block;font-size:.38em;font-weight:500;letter-spacing
 .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:clamp(40px,5vw,60px)}
 .pillar{
   background:var(--paper);border:1px solid var(--line);border-top:1px solid var(--line);border-radius:var(--radius);
-  padding:32px 30px;box-shadow:none;transition:transform .35s var(--ease-out),box-shadow .35s,border-color .35s;
+  padding:32px 30px;box-shadow:none;transition:box-shadow .35s,border-color .35s;
 }
-.pillar:hover{transform:translateY(-6px);box-shadow:var(--shadow-md)}
+.pillar:hover{box-shadow:var(--shadow-md);border-color:var(--line-gold)}
 .pillar h3{font-size:1.22rem;margin-bottom:10px;display:flex;align-items:center;gap:11px}
 .pillar h3 svg{width:20px;height:20px;color:var(--primary);flex:none}
 .pillar p{font-size:.95rem;color:var(--muted)}
@@ -515,11 +502,11 @@ h1.hero-title .thin{display:block;font-size:.38em;font-weight:500;letter-spacing
 .timeline-card{
   background:#fff;border:1px solid var(--line);border-radius:var(--radius);
   padding:24px 26px;box-shadow:var(--shadow-sm);position:relative;
-  transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s;
+  transition:box-shadow .3s,border-color .3s;
   text-align:left;
 }
 .timeline-card:hover{
-  transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--line-gold);
+  box-shadow:var(--shadow-md);border-color:var(--line-gold);
 }
 .timeline-card.highlight{
   border-color:var(--gold);background:linear-gradient(145deg, #fff, var(--cream));
@@ -565,9 +552,9 @@ h1.hero-title .thin{display:block;font-size:.38em;font-weight:500;letter-spacing
 .symbol-list{display:grid;gap:16px}
 .symbol{
   display:flex;gap:18px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
-  padding:20px 22px;transition:transform .3s,box-shadow .3s;
+  padding:20px 22px;transition:box-shadow .3s,border-color .3s;
 }
-.symbol:hover{transform:translateX(6px);box-shadow:var(--shadow-sm)}
+.symbol:hover{box-shadow:var(--shadow-sm);border-color:var(--line-gold)}
 .symbol .ico{width:46px;height:46px;flex:none;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center}
 .symbol .ico svg{width:22px;height:22px}
 .symbol h4{font-size:1.05rem;margin-bottom:4px}
@@ -579,10 +566,10 @@ h1.hero-title .thin{display:block;font-size:.38em;font-weight:500;letter-spacing
 .values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .value-card{
   position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
-  padding:34px 30px 30px;overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s;
+  padding:34px 30px 30px;overflow:hidden;transition:box-shadow .3s,border-color .3s;
 }
 .value-card::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--line-gold)}
-.value-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--line-gold)}
+.value-card:hover{box-shadow:var(--shadow-md);border-color:var(--line-gold)}
 .value-card .num{position:absolute;top:18px;right:22px;font-family:var(--font-serif);font-size:2.4rem;color:var(--cream-deep);font-weight:700;line-height:1;transition:color .3s}
 .value-card:hover .num{color:var(--gold-wash)}
 .value-card .ico{width:54px;height:54px;border-radius:50%;background:linear-gradient(150deg,var(--primary),var(--ink-strong));color:var(--gold-light);display:grid;place-items:center;margin-bottom:20px;box-shadow:var(--shadow-sm)}
@@ -595,11 +582,11 @@ h1.hero-title .thin{display:block;font-size:.38em;font-weight:500;letter-spacing
 .leader-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .leader-card{
   position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
-  overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s;
+  overflow:hidden;transition:box-shadow .35s,border-color .35s;
   display:flex;flex-direction:column;
 }
 .leader-card::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--line-gold);z-index:3}
-.leader-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--line-gold)}
+.leader-card:hover{box-shadow:var(--shadow-md);border-color:var(--line-gold)}
 .leader-photo-wrap{
   width:100%;aspect-ratio:4/5;max-height:420px;overflow:hidden;position:relative;
   background:var(--cream-deep);border-bottom:0;display:block;padding:0;
@@ -624,10 +611,10 @@ h1.hero-title .thin{display:block;font-size:.38em;font-weight:500;letter-spacing
 .members-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .member-card{
   background:#fff;border:1px solid var(--line);border-radius:var(--radius);
-  overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s;
+  overflow:hidden;transition:box-shadow .35s,border-color .35s;
   display:flex;flex-direction:column;position:relative;text-align:center;
 }
-.member-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);border-color:var(--line-gold)}
+.member-card:hover{box-shadow:var(--shadow-md);border-color:var(--line-gold)}
 .member-photo-wrap{
   width:100%;aspect-ratio:4/5;max-height:420px;overflow:hidden;position:relative;
   background:var(--cream-deep);border-bottom:0;display:block;padding:0;
@@ -650,9 +637,9 @@ h1.hero-title .thin{display:block;font-size:.38em;font-weight:500;letter-spacing
 .act-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .act-card{
   background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);
-  border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s;
+  border:1px solid var(--line);display:flex;flex-direction:column;transition:box-shadow .3s,border-color .3s;
 }
-.act-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md)}
+.act-card:hover{box-shadow:var(--shadow-md);border-color:var(--line-gold)}
 .act-icon-header{
   background:none;display:flex;align-items:center;position:relative;
   padding:24px 24px 0;
@@ -698,10 +685,10 @@ h1.hero-title .thin{display:block;font-size:.38em;font-weight:500;letter-spacing
   break-inside:avoid;margin-bottom:20px;position:relative;border-radius:var(--radius);overflow:hidden;
   cursor:zoom-in;border:1px solid var(--line);background:var(--paper);
   padding:0;display:block;
-  box-shadow:none;transition:transform .35s var(--ease-out),box-shadow .35s,border-color .35s;
+  box-shadow:none;transition:box-shadow .35s,border-color .35s;
 }
 .g-item:hover{
-  transform:translateY(-5px);box-shadow:var(--shadow-md);border-color:var(--line-gold);
+  box-shadow:var(--shadow-md);border-color:var(--line-gold);
 }
 .g-item img{
   width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 18%;display:block;border-radius:0;
@@ -770,10 +757,10 @@ h1.hero-title .thin{display:block;font-size:.38em;font-weight:500;letter-spacing
   margin-top:clamp(40px,5vw,58px);padding-top:24px;
   border-top:1px solid rgba(255,255,255,.14);
 }
-.marquee-track{display:flex;flex-wrap:wrap;justify-content:center;gap:0 clamp(26px,3vw,44px)}
-.marquee-group{display:flex;align-items:center;gap:clamp(26px,3vw,44px);padding-right:clamp(26px,3vw,44px);flex:none}
+.marquee-track{display:flex;flex-wrap:wrap;justify-content:center;gap:10px clamp(16px,3vw,34px)}
+.marquee-group{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px clamp(16px,3vw,34px);padding-right:0}
 .marquee-group span{
-  display:inline-flex;align-items:center;gap:clamp(26px,3vw,44px);
+  display:inline-flex;align-items:center;gap:10px;
   font-family:var(--font-serif);font-style:italic;font-size:clamp(.95rem,1.5vw,1.15rem);
   color:rgba(255,255,255,.62);white-space:nowrap;
 }
@@ -1202,7 +1189,6 @@ html.js .reveal[data-delay="5"]{transition-delay:.35s}
     </div>
     <div class="intro-copy">
       <div class="section-head left reveal" style="margin-bottom:24px">
-        <p class="eyebrow">Who We Are</p>
         <h2 class="section-title">More Than a Club.<br><em>A Brotherhood.</em></h2>
       </div>
       <!-- EDITABLE: the club's leadership may refine this introduction with the club's
@@ -1220,7 +1206,6 @@ html.js .reveal[data-delay="5"]{transition-delay:.35s}
 <section class="about section" id="about">
   <div class="container">
     <div class="section-head center reveal">
-      <p class="eyebrow">About Us</p>
       <h2 class="section-title">Our Identity, Philosophy <em>&amp; Purpose</em></h2>
       <p class="divider-orn" aria-hidden="true"><svg><use href="#i-orn"/></svg></p>
     </div>
@@ -1253,7 +1238,6 @@ html.js .reveal[data-delay="5"]{transition-delay:.35s}
     <!-- ===== INTERACTIVE TIMELINE PATTERN ===== -->
     <div class="timeline-block" id="timeline">
       <div class="timeline-header">
-        <p class="eyebrow">Our Journey &amp; Legacy</p>
         <h3 class="timeline-title">The Milestones of <em>Our Brotherhood</em></h3>
         <p class="timeline-sub">From our founding on October 30th, 2016 to our present fellowship in Ikirun, each milestone marks our steadfast commitment to progress and unity.</p>
       </div>
@@ -1315,7 +1299,6 @@ html.js .reveal[data-delay="5"]{transition-delay:.35s}
 
     <div class="emblem-meaning">
       <div class="section-head center reveal" style="margin-bottom:40px">
-        <p class="eyebrow">Our Emblem</p>
         <h2 class="section-title">The Meaning Behind <em>Our Emblem</em></h2>
       </div>
       <div class="emblem-grid">
@@ -1350,7 +1333,6 @@ html.js .reveal[data-delay="5"]{transition-delay:.35s}
 <section class="leadership section" id="leadership">
   <div class="container">
     <div class="section-head center reveal">
-      <p class="eyebrow">The Executive Council</p>
       <h2 class="section-title">Club <em>Leadership</em></h2>
       <p class="section-sub">The affairs of the club are steered by officers chosen from among the brothers &mdash; gentlemen entrusted with upholding the constitution, guiding the house and serving the brotherhood.</p>
       <p class="divider-orn" aria-hidden="true"><svg><use href="#i-orn"/></svg></p>
@@ -1432,7 +1414,6 @@ html.js .reveal[data-delay="5"]{transition-delay:.35s}
     <!-- ===== ROLL OF MEMBERS ===== -->
     <div class="members-roll" id="members-roll">
       <div class="members-roll-head reveal">
-        <p class="eyebrow">Our Brotherhood</p>
         <h3>Roll of Distinguished <em>Members</em></h3>
         <p>The strength of Humble Brothers&rsquo; Club lies in the fellowship and character of its gentlemen &mdash; men of honour and industry united under one bond.</p>
       </div>
@@ -1609,7 +1590,6 @@ html.js .reveal[data-delay="5"]{transition-delay:.35s}
 <section class="values section" id="values">
   <div class="container">
     <div class="section-head center reveal">
-      <p class="eyebrow">What We Stand For</p>
       <h2 class="section-title">Our Core <em>Values</em></h2>
       <p class="section-sub">Six quiet commitments, practised daily &mdash; in the clubhouse, in our homes and in our community.</p>
       <p class="divider-orn" aria-hidden="true"><svg><use href="#i-orn"/></svg></p>
@@ -1658,7 +1638,6 @@ html.js .reveal[data-delay="5"]{transition-delay:.35s}
 <section class="activities section" id="activities">
   <div class="container">
     <div class="section-head center reveal">
-      <p class="eyebrow">Life at the Club</p>
       <h2 class="section-title">Our Activities <em>&amp; Gatherings</em></h2>
       <p class="section-sub">The rhythms of the brotherhood &mdash; the moments in which friendship is deepened and the community is served.</p>
       <p class="divider-orn" aria-hidden="true"><svg><use href="#i-orn"/></svg></p>
@@ -1735,7 +1714,6 @@ html.js .reveal[data-delay="5"]{transition-delay:.35s}
 <section class="gallery section" id="gallery">
   <div class="container">
     <div class="section-head center reveal">
-      <p class="eyebrow">Moments &amp; Memories</p>
       <h2 class="section-title">Through the <em>Lens</em></h2>
       <p class="section-sub">Glimpses of the colour, dignity and joy that surround the life of the brotherhood.</p>
       <p class="divider-orn" aria-hidden="true"><svg><use href="#i-orn"/></svg></p>
@@ -1817,7 +1795,6 @@ html.js .reveal[data-delay="5"]{transition-delay:.35s}
     <div class="mem-grid">
       <div class="mem-copy">
         <div class="section-head left reveal" style="margin-bottom:22px">
-          <p class="eyebrow on-dark">Membership</p>
           <h2 class="section-title on-dark">Become Part of <em>the Brotherhood</em></h2>
         </div>
         <p class="section-sub reveal" data-delay="1">Brotherhood is built on shared values, mutual respect and a commitment to collective progress. Joining Humble Brothers&rsquo; Club means finding a circle of men who will celebrate with you, counsel you and stand with you.</p>
@@ -1900,7 +1877,6 @@ html.js .reveal[data-delay="5"]{transition-delay:.35s}
 <section class="contact section" id="contact">
   <div class="container">
     <div class="section-head center reveal">
-      <p class="eyebrow">Get in Touch</p>
       <h2 class="section-title">Contact <em>the Club</em></h2>
       <p class="section-sub">Questions, enquiries or congratulations &mdash; the brotherhood is always glad to hear from you.</p>
       <p class="divider-orn" aria-hidden="true"><svg><use href="#i-orn"/></svg></p>
