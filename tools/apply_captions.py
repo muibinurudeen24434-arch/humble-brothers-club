@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
-"""Insert the gallery-captions.js script tag into index.html.
+"""Ensure index.html loads gallery-captions.js with a well-formed tag.
 
 Runs inside a GitHub Actions runner, so the 197 KB page never has to pass
-through an API client. Guarded: it refuses to write anything unless the
-result is provably an insertion of the single line and nothing else.
+through an API client. Guarded: every edit is checked to differ from the
+original by exactly the characters it intends to add or remove.
 """
 
 import sys
 
 PATH = "index.html"
-TAG = '<script src="/gallery-captions.js" defer="script" defer></script>'.replace('" defer="script"', '')
-LINE = TAG + "\n"
+GOOD = '<script src="/gallery-captions.js" defer></script>'
+# The first pass dropped a quote, so the browser requested a file called
+# "gallery-captions.js defer" and captions never loaded.
+BROKEN = '<script src="/gallery-captions.js defer></script>'
 
 
 def fail(msg):
@@ -21,30 +23,36 @@ def fail(msg):
 with open(PATH, encoding="utf-8", newline="") as fh:
     before = fh.read()
 
-if "gallery-captions.js" in before:
-    print("Already references gallery-captions.js - nothing to do.")
+if BROKEN in before:
+    if GOOD in before:
+        fail("both the broken and the correct tag are present")
+    if before.count(BROKEN) != 1:
+        fail("found %d broken tags" % before.count(BROKEN))
+    after = before.replace(BROKEN, GOOD)
+    if len(after) != len(before) + 1:
+        fail("quote repair changed the wrong number of characters")
+    with open(PATH, "w", encoding="utf-8", newline="") as fh:
+        fh.write(after)
+    print("Repaired the caption tag: %d -> %d bytes" % (len(before), len(after)))
     sys.exit(0)
 
-closers = before.count("</body>")
-if closers != 1:
-    fail("expected exactly one </body>, found %d" % closers)
+if GOOD in before:
+    print("Caption tag already correct - nothing to do.")
+    sys.exit(0)
+
+# No tag at all yet: insert it.
+if before.count("</body>") != 1:
+    fail("expected exactly one </body>, found %d" % before.count("</body>"))
 
 cut = before.rindex("</body>")
-after = before[:cut] + LINE + before[cut:]
+after = before[:cut] + GOOD + "\n" + before[cut:]
 
-# The only permitted change is the inserted line.
-if len(after) != len(before) + len(LINE):
-    fail("length guard failed")
-if after[:cut] != before[:cut]:
-    fail("prefix changed")
-if after[cut + len(LINE):] != before[cut:]:
-    fail("suffix changed")
-if after.count("</body>") != 1:
-    fail("closer count changed")
+if len(after) != len(before) + len(GOOD) + 1:
+    fail("insertion length guard failed")
+if after[:cut] != before[:cut] or after[cut + len(GOOD) + 1:] != before[cut:]:
+    fail("insertion touched something other than the insertion point")
 
 with open(PATH, "w", encoding="utf-8", newline="") as fh:
     fh.write(after)
 
-print("Inserted script tag: %d -> %d bytes" % (len(before), len(after)))
-
-# run-1
+print("Inserted the caption tag: %d -> %d bytes" % (len(before), len(after)))
