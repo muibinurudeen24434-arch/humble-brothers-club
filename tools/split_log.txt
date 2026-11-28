@@ -1,3 +1,4 @@
-index.html 196824 -> 136340 bytes
+index.html 196824 -> 137502 bytes
 site.css 49364 bytes, site.js 9989 bytes
-style blocks: 1, script blocks: 2
+moved style blocks: 1, script blocks: 2
+JSON-LD blocks kept: 1
