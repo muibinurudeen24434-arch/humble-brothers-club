@@ -6,9 +6,9 @@ page is too large to rewrite comfortably through the API. Every assumption is
 checked first: if the page does not look exactly as expected the script writes
 tools/gallery_log.txt and exits non-zero *without* touching index.html.
 
-Tiles are removed one by one rather than as one span, so an invisible character
-between two tiles cannot block the migration; any such gap is logged with its
-codepoints instead.
+Tiles are removed one by one rather than as one span, so the source comments
+between tile groups (<!-- Emblem -->, <!-- Members -->) survive in place; they
+are invisible, and the renderer appends the tiles in document order anyway.
 """
 import html as html_mod
 import json
@@ -23,8 +23,9 @@ RENDERER = ROOT / "site-gallery.js"
 LOG = ROOT / "tools" / "gallery_log.txt"
 
 SITE_JS = '<script src="/site.js" defer></script>'
-LOADER = ('<script src="/gallery-data.js"></script>\n'
-          '<script src="/site-gallery.js"></script>\n')
+DATA_TAG = '<script src="/gallery-data.js"></script>'
+RENDER_TAG = '<script src="/site-gallery.js"></script>'
+LOADER = DATA_TAG + '\n' + RENDER_TAG + '\n'
 PLACEHOLDER = '<!-- gallery tiles are rendered from gallery-data.js by site-gallery.js -->'
 
 RENDERER_JS = u'''/* Renders the gallery tiles described in gallery-data.js.
@@ -109,7 +110,7 @@ def main():
     page = PAGE.read_text(encoding="utf-8")
     log("index.html is %d bytes" % len(page.encode("utf-8")))
 
-    if "gallery-data.js" in page:
+    if DATA_TAG in page:
         fail("index.html already loads gallery-data.js; migration looks done")
     if page.count(SITE_JS) != 1:
         fail("expected exactly one site.js tag, found %d" % page.count(SITE_JS))
@@ -147,9 +148,7 @@ def main():
     for a, b in zip(tiles, tiles[1:]):
         gap = page[a["end"]:b["start"]]
         if gap.strip():
-            log("gap at %d, %d chars: ascii=%s codepoints=%s"
-                % (a["end"], len(gap), ascii(gap[:40]),
-                   sorted(set(hex(ord(c)) for c in gap))))
+            log("kept between tiles: %s" % ascii(gap.strip()[:60]))
 
     containers = re.findall(r'<div\b[^>]*class="[^"]*\bmasonry\b[^"]*"[^>]*>', page)
     if len(containers) != 1:
@@ -211,7 +210,7 @@ def main():
         fail("page lost its closing </html>")
     if new_page.count("application/ld+json") != page.count("application/ld+json"):
         fail("JSON-LD block count changed")
-    if new_page.count("site-gallery.js") != 1 or new_page.count("gallery-data.js") != 1:
+    if new_page.count(DATA_TAG) != 1 or new_page.count(RENDER_TAG) != 1:
         fail("loader tags were not inserted exactly once")
     expected = (len(page) - removed + len(PLACEHOLDER) + len(LOADER)
                 + len(new_container) - len(container))
