@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - tools/split_assets.py
+      - tools/split_run.md
 
 permissions:
   contents: write
