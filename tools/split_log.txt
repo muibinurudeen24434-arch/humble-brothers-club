@@ -1,1 +1,1 @@
-ABORT: page is still 136340 bytes; split looks incomplete
+ABORT: bytes do not reconcile: removed 60484, wrote 59433
