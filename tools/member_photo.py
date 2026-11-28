@@ -94,6 +94,10 @@ def write_variants(image, slug: str, force: bool):
         image.resize((width, height), Image.LANCZOS).save(
             path, "WEBP", quality=quality, method=6
         )
+        # Report the width the file actually has, so the srcset descriptor can
+        # never disagree with the bytes on disk.
+        with Image.open(path) as saved:
+            width = saved.width
         written.append((path, width, path.stat().st_size))
     return written
 
