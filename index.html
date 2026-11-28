@@ -394,14 +394,6 @@ h1.hero-title .thin{display:block;font-size:.38em;font-weight:500;letter-spacing
 .hero-copy > *:nth-child(5){animation-delay:.4s}
 .hero-copy > *:nth-child(6){animation-delay:.48s}
 .hero-copy > .hero-title{animation-name:heroTitle;animation-duration:1.05s}
-.hero-frame::before{display:none}
-@keyframes heroSweep{
-  0%{transform:translateX(-120%) skewX(-8deg);opacity:0}
-  18%{transform:translateX(-77%) skewX(-8deg);opacity:1}
-  50%{transform:translateX(0) skewX(-8deg);opacity:1}
-  82%{transform:translateX(77%) skewX(-8deg);opacity:1}
-  100%{transform:translateX(120%) skewX(-8deg);opacity:0}
-}
 .hero-card{animation:heroIn .9s var(--ease-out) .5s backwards}
 .hero-badge{animation:badgeIn .7s var(--ease-out) .72s backwards}
 @keyframes heroRise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
@@ -427,7 +419,6 @@ h1.hero-title .thin{display:block;font-size:.38em;font-weight:500;letter-spacing
 .hero-card:hover{transform:translateY(-4px)}
 .hero-card img{width:100%;height:176px;object-fit:contain;object-position:center;background:#fff;padding:18px 18px 6px}
 .hero-card figcaption{background:#fff;color:var(--ink);font-size:.6rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;padding:0 12px 14px;display:flex;align-items:center;justify-content:center;gap:8px}
-.hero-card figcaption svg{width:13px;height:13px;color:var(--primary);flex:none}
 .hero-badge{
   position:absolute;top:-22px;right:26px;border-radius:999px;
   background:var(--ink-deep);color:var(--gold-light);border:1px solid var(--line-gold);
@@ -787,16 +778,8 @@ h1.hero-title .thin{display:block;font-size:.38em;font-weight:500;letter-spacing
   color:rgba(255,255,255,.62);white-space:nowrap;
 }
 .marquee-group span::after{content:"\2726";color:var(--gold);font-size:.62em;font-style:normal;opacity:.85}
-@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.marquee-track{animation:none}}
 @media (max-width:640px){
-  .motto-marquee{
-    margin-top:36px;padding-top:20px;
-    -webkit-mask-image:none;mask-image:none;
-  }
-  .marquee-track{animation:none;width:100%}
-  .marquee-group{display:none}
-  .marquee-group:first-child{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;width:100%;padding-right:0}
+  .motto-marquee{margin-top:36px;padding-top:20px}
   .marquee-group span{font-size:.9rem;gap:8px}
   .marquee-group span:last-child::after{content:none}
 }
@@ -895,8 +878,6 @@ h1.hero-title .thin{display:block;font-size:.38em;font-weight:500;letter-spacing
 }
 .fab-wa:hover{background:var(--wa-deep)}
 .fab-wa svg{width:25px;height:25px}
-.fab-wa .ring{display:none}
-@keyframes pulse{0%{transform:scale(1);opacity:.7}70%{transform:scale(1.45);opacity:0}100%{opacity:0}}
 
 /* ---------- reveal animation ---------- */
 /* Visible by default; only hidden while JS is running (html.js) so a script failure
@@ -1025,9 +1006,7 @@ html.js .reveal[data-delay="5"]{transition-delay:.35s}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .reveal,html.js .reveal{opacity:1!important;transform:none!important;transition:none!important}
   .hero-copy > *,.hero-frame,.hero-card,.hero-badge{animation:none}
-  .hero-frame::before{animation:none;display:none}
   .scroll-cue::before{animation:none}
-  .fab-wa .ring{animation:none}
 }
 </style>
 <script>document.documentElement.classList.add('js');</script>
@@ -1191,22 +1170,22 @@ html.js .reveal[data-delay="5"]{transition-delay:.35s}
 <section class="stats-strip" aria-label="Key club statistics">
   <div class="container stats-grid">
     <div class="stat-card reveal">
-      <div class="stat-num"><span class="stat-counter" data-target="2016">2016</span></div>
+      <div class="stat-num"><span>2016</span></div>
       <div class="stat-label">Year Established</div>
       <div class="stat-sub">October 30 &middot; Ikirun</div>
     </div>
     <div class="stat-card reveal" data-delay="1">
-      <div class="stat-num"><span class="stat-counter" data-target="8">8</span><span>+</span></div>
+      <div class="stat-num"><span>8</span><span>+</span></div>
       <div class="stat-label">Years of Fellowship</div>
       <div class="stat-sub">Unbroken Brotherhood</div>
     </div>
     <div class="stat-card reveal" data-delay="2">
-      <div class="stat-num"><span class="stat-counter" data-target="23">23</span><span>+</span></div>
+      <div class="stat-num"><span>23</span><span>+</span></div>
       <div class="stat-label">Distinguished Brothers</div>
       <div class="stat-sub">Leaders &amp; Professionals</div>
     </div>
     <div class="stat-card reveal" data-delay="3">
-      <div class="stat-num"><span class="stat-counter" data-target="100">100</span><span>%</span></div>
+      <div class="stat-num"><span>100</span><span>%</span></div>
       <div class="stat-label">Commitment to Unity</div>
       <div class="stat-sub">&ldquo;Humble, ko ni baje&rdquo;</div>
     </div>
@@ -2057,7 +2036,6 @@ html.js .reveal[data-delay="5"]{transition-delay:.35s}
 
 <!-- floating whatsapp -->
 <a class="fab-wa" href="https://wa.me/2348032174702" target="_blank" rel="noopener" aria-label="Chat with the club on WhatsApp">
-  <span class="ring" aria-hidden="true"></span>
   <svg aria-hidden="true"><use href="#i-wa"/></svg>
 </a>
 
