@@ -29,15 +29,15 @@ def fail(msg):
 src = PAGE.read_text(encoding="utf-8")
 
 # Refuse anything the split would silently change meaning for.
-for attrs in re.findall(STYLE_RE, src, re.S):
-    if attrs[0].strip():
-        fail("<style> with attributes: " + attrs[0].strip())
+for attrs, _body in re.findall(STYLE_RE, src, re.S):
+    if attrs.strip():
+        fail("<style> with attributes: " + attrs.strip())
 
 for attrs, _body in re.findall(SCRIPT_RE, src, re.S):
     if "src=" in attrs:
         continue
     kind = re.search(r'type="([^"]+)"', attrs)
-    if kind and kind.group(1) in ("application/ld+json",):
+    if kind and kind.group(1) == "application/ld+json":
         continue
     if kind:
         fail("non-classic inline script: " + kind.group(1))
@@ -45,8 +45,7 @@ for attrs, _body in re.findall(SCRIPT_RE, src, re.S):
 style_blocks = [b for _a, b in re.findall(STYLE_RE, src, re.S)]
 script_blocks = [
     b for a, b in re.findall(SCRIPT_RE, src, re.S)
-    if "src=" not in a
-    and 'application/ld+json' not in a
+    if "src=" not in a and "application/ld+json" not in a
 ]
 
 if not style_blocks:
@@ -97,8 +96,15 @@ else:
 if SCRIPT not in page:
     fail("could not insert the script tag")
 
-if len(page) > 40000:
-    fail("page is still %d bytes; split looks incomplete" % len(page))
+# Structural guarantee: the page must get smaller, and every byte removed must
+# have landed in the two new files.
+if len(page) >= len(src):
+    fail("page did not shrink: %d bytes" % len(page))
+
+removed = len(src) - len(page)
+written = len(css) + len(js) + len(LINK) + len(SCRIPT)
+if abs(removed - written) > 200:
+    fail("bytes do not reconcile: removed %d, wrote %d" % (removed, written))
 
 CSS_OUT.write_text(css, encoding="utf-8")
 JS_OUT.write_text(js, encoding="utf-8")
@@ -107,3 +113,4 @@ PAGE.write_text(page, encoding="utf-8")
 print("index.html %d -> %d bytes" % (len(src), len(page)))
 print("site.css %d bytes, site.js %d bytes" % (len(css), len(js)))
 print("style blocks: %d, script blocks: %d" % (len(style_blocks), len(script_blocks)))
+print("removed %d, wrote %d" % (removed, written))
