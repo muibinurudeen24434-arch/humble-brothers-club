@@ -1,1 +1,3 @@
-ABORT: bytes do not reconcile: removed 60484, wrote 59433
+index.html 196824 -> 136340 bytes
+site.css 49364 bytes, site.js 9989 bytes
+style blocks: 1, script blocks: 2
