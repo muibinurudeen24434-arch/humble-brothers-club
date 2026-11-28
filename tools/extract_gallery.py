@@ -5,6 +5,10 @@ Runs on a GitHub runner (see .github/workflows/gallery-data.yml) because the
 page is too large to rewrite comfortably through the API. Every assumption is
 checked first: if the page does not look exactly as expected the script writes
 tools/gallery_log.txt and exits non-zero *without* touching index.html.
+
+Tiles are removed one by one rather than as one span, so an invisible character
+between two tiles cannot block the migration; any such gap is logged with its
+codepoints instead.
 """
 import html as html_mod
 import json
@@ -143,7 +147,9 @@ def main():
     for a, b in zip(tiles, tiles[1:]):
         gap = page[a["end"]:b["start"]]
         if gap.strip():
-            fail("unexpected content between tiles: %r" % gap.strip()[:80])
+            log("gap at %d, %d chars: ascii=%s codepoints=%s"
+                % (a["end"], len(gap), ascii(gap[:40]),
+                   sorted(set(hex(ord(c)) for c in gap))))
 
     containers = re.findall(r'<div\b[^>]*class="[^"]*\bmasonry\b[^"]*"[^>]*>', page)
     if len(containers) != 1:
@@ -178,6 +184,8 @@ def main():
     log("entries with a lightbox caption: %d" % caps)
     if labels == 0:
         fail("no tile keeps its .g-cap label; extraction looks wrong")
+    if len(set(e["cat"] for e in entries)) < 2:
+        fail("every tile has the same data-cat; parsing looks wrong")
 
     data_js = ("/* Generated from index.html by tools/extract_gallery.py.\n"
                "   One object per gallery photo: cls, cat, cap and the tile markup. */\n"
@@ -185,20 +193,28 @@ def main():
                + json.dumps(entries, indent=1, ensure_ascii=False)
                + ";\n")
 
-    removed = tiles[-1]["end"] - tiles[0]["start"]
-    new_page = page[:tiles[0]["start"]] + PLACEHOLDER + page[tiles[-1]["end"]:]
+    removed = 0
+    new_page = page
+    for t in reversed(tiles):
+        removed += t["end"] - t["start"]
+        new_page = new_page[:t["start"]] + new_page[t["end"]:]
+    new_page = (new_page[:tiles[0]["start"]] + PLACEHOLDER
+                + new_page[tiles[0]["start"]:])
     new_page = new_page.replace(container, new_container, 1)
     new_page = new_page.replace(SITE_JS, LOADER + SITE_JS, 1)
 
     if re.search(r'class="[^"]*\bg-item\b', new_page):
         fail("tiles are still present after the rewrite")
+    if new_page.count(PLACEHOLDER) != 1:
+        fail("placeholder was not inserted exactly once")
     if new_page.count("</html>") != 1:
         fail("page lost its closing </html>")
     if new_page.count("application/ld+json") != page.count("application/ld+json"):
         fail("JSON-LD block count changed")
     if new_page.count("site-gallery.js") != 1 or new_page.count("gallery-data.js") != 1:
         fail("loader tags were not inserted exactly once")
-    expected = len(page) - removed + len(PLACEHOLDER) + len(LOADER) + len(new_container) - len(container)
+    expected = (len(page) - removed + len(PLACEHOLDER) + len(LOADER)
+                + len(new_container) - len(container))
     if len(new_page) != expected:
         fail("bytes do not reconcile: expected %d, got %d" % (expected, len(new_page)))
 
