@@ -1,0 +1,39 @@
+name: gallery-data
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - tools/extract_gallery.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gallery-data
+  cancel-in-progress: true
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract gallery tiles
+        run: |
+          set -o pipefail
+          python3 tools/extract_gallery.py 2>&1 | tee -a /tmp/gallery_out.txt
+
+      - name: Commit result to a review branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B gallery/from-data
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing changed"
+            exit 0
+          fi
+          git commit -m "refactor: render gallery tiles from gallery-data.js"
+          git push -f origin gallery/from-data
