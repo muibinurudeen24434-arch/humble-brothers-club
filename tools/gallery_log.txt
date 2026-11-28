@@ -1,0 +1,11 @@
+index.html is 137535 bytes
+gallery tiles parsed: 24
+kept between tiles: '<!-- Emblem -->'
+kept between tiles: '<!-- Members -->'
+entries with a .g-cap label: 24
+entries with a lightbox caption: 24
+wrote site-gallery.js
+wrote gallery-data.js: 14152 bytes, 24 entries
+index.html: 137535 -> 124260 bytes
+container now: <div class="masonry" id="masonry">
+OK
