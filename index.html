@@ -141,20 +141,20 @@ h2.section-title{font-size:clamp(1.9rem,3.6vw,2.85rem);letter-spacing:-.01em}
   padding:15px 28px;border-radius:999px;border:1.5px solid transparent;
   font-family:var(--font-sans);font-size:.92rem;font-weight:600;
   letter-spacing:.01em;text-transform:none;cursor:pointer;white-space:nowrap;
-  transition:background .25s,color .25s,border-color .25s,transform .3s var(--ease-out),box-shadow .3s;
+  transition:background .25s,color .25s,border-color .25s,box-shadow .3s;
 }
 .btn svg{width:17px;height:17px;flex:none;transition:transform .35s var(--ease-out)}
 .btn:hover svg{transform:translateX(3px)}
 .btn-primary{background:var(--primary);color:#fff;border-color:var(--primary)}
-.btn-primary:hover{background:var(--ink-strong);border-color:var(--ink-strong);transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.btn-primary:hover{background:var(--ink-strong);border-color:var(--ink-strong);box-shadow:var(--shadow-sm)}
 .btn-outline{border-color:rgba(255,255,255,.55);color:#fff;background:transparent}
-.btn-outline:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);background:rgba(255,255,255,.06)}
 .btn-dark-outline{border-color:var(--ink);color:var(--ink);background:transparent}
-.btn-dark-outline:hover{background:var(--ink);color:#fff;transform:translateY(-2px)}
+.btn-dark-outline:hover{background:var(--ink);color:#fff}
 .btn-gold{background:var(--gold);color:var(--ink);border-color:var(--gold)}
-.btn-gold:hover{background:var(--gold-deep);border-color:var(--gold-deep);color:#fff;transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.btn-gold:hover{background:var(--gold-deep);border-color:var(--gold-deep);color:#fff;box-shadow:var(--shadow-sm)}
 .btn-wa{background:var(--wa);color:#fff;border-color:var(--wa)}
-.btn-wa:hover{background:var(--wa-deep);border-color:var(--wa-deep);transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.btn-wa:hover{background:var(--wa-deep);border-color:var(--wa-deep);box-shadow:var(--shadow-sm)}
 .btn-sm{padding:11px 20px;font-size:.82rem}
 .btn-row{display:flex;flex-wrap:wrap;gap:14px}
 
@@ -256,11 +256,10 @@ h2.section-title{font-size:clamp(1.9rem,3.6vw,2.85rem);letter-spacing:-.01em}
   font-size:.86rem!important;font-weight:600!important;letter-spacing:.01em!important;
   box-shadow:0 8px 20px -12px rgba(200,162,74,.9)!important;
   display:inline-flex;align-items:center;gap:8px;
-  transition:transform .25s ease,box-shadow .25s ease,filter .25s ease!important;
+  transition:box-shadow .25s ease,filter .25s ease!important;
 }
 .nav-cta svg{width:13px;height:13px;transition:transform .25s ease}
 .nav-cta:hover{
-  transform:translateY(-2px)!important;
   box-shadow:0 8px 24px -2px rgba(18,59,94,.55)!important;
   filter:brightness(1.1)!important;
 }
@@ -1188,7 +1187,7 @@ html.js .reveal[data-delay="5"]{transition-delay:.35s}
       <span class="intro-badge" aria-hidden="true"><svg><use href="#emblem"/></svg></span>
     </div>
     <div class="intro-copy">
-      <div class="section-head left reveal" style="margin-bottom:24px">
+      <div class="section-head left reveal">
         <h2 class="section-title">More Than a Club.<br><em>A Brotherhood.</em></h2>
       </div>
       <!-- EDITABLE: the club's leadership may refine this introduction with the club's
@@ -1298,7 +1297,7 @@ html.js .reveal[data-delay="5"]{transition-delay:.35s}
     </div>
 
     <div class="emblem-meaning">
-      <div class="section-head center reveal" style="margin-bottom:40px">
+      <div class="section-head center reveal">
         <h2 class="section-title">The Meaning Behind <em>Our Emblem</em></h2>
       </div>
       <div class="emblem-grid">
@@ -1794,7 +1793,7 @@ html.js .reveal[data-delay="5"]{transition-delay:.35s}
   <div class="container">
     <div class="mem-grid">
       <div class="mem-copy">
-        <div class="section-head left reveal" style="margin-bottom:22px">
+        <div class="section-head left reveal">
           <h2 class="section-title on-dark">Become Part of <em>the Brotherhood</em></h2>
         </div>
         <p class="section-sub reveal" data-delay="1">Brotherhood is built on shared values, mutual respect and a commitment to collective progress. Joining Humble Brothers&rsquo; Club means finding a circle of men who will celebrate with you, counsel you and stand with you.</p>
