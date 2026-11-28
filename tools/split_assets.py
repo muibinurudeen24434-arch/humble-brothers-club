@@ -7,6 +7,9 @@ the result on a review branch, never on main.
 
 Both output files sit at the repo root on purpose: that keeps every relative
 url(...) in the CSS resolving exactly as it did inline.
+
+Only inline classic scripts move. The JSON-LD structured-data block and any
+script with a src stay exactly where they are.
 """
 
 import pathlib
@@ -30,6 +33,16 @@ def squash(text):
     return re.sub(r"\s+", "", text)
 
 
+def is_movable_script(attrs):
+    """True only for inline classic scripts, which are safe to relocate."""
+    if "src=" in attrs:
+        return False
+    kind = re.search(r'type="([^"]+)"', attrs)
+    if kind is None:
+        return True
+    return kind.group(1) in ("text/javascript", "application/javascript")
+
+
 src = PAGE.read_text(encoding="utf-8")
 
 # Refuse anything the split would silently change meaning for.
@@ -38,18 +51,18 @@ for attrs, _body in re.findall(STYLE_RE, src, re.S):
         fail("<style> with attributes: " + attrs.strip())
 
 for attrs, _body in re.findall(SCRIPT_RE, src, re.S):
+    if is_movable_script(attrs):
+        continue
     if "src=" in attrs:
         continue
-    kind = re.search(r'type="([^"]+)"', attrs)
-    if kind and kind.group(1) == "application/ld+json":
+    if "application/ld+json" in attrs:
         continue
-    if kind:
-        fail("non-classic inline script: " + kind.group(1))
+    fail("non-classic inline script: " + attrs.strip())
 
 style_blocks = [b for _a, b in re.findall(STYLE_RE, src, re.S)]
 script_blocks = [
-    b for a, b in re.findall(SCRIPT_RE, src, re.S)
-    if "src=" not in a and "application/ld+json" not in a
+    body for attrs, body in re.findall(SCRIPT_RE, src, re.S)
+    if is_movable_script(attrs)
 ]
 
 if not style_blocks:
@@ -86,11 +99,22 @@ if squash(js) != squash("".join(script_blocks)):
 if len(squash(css)) < len(squash("".join(style_blocks))):
     fail("CSS content lost characters during the split")
 
+
+def drop_movable_script(match):
+    if is_movable_script(match.group(1)):
+        return ""
+    return match.group(0)
+
+
 page = re.sub(STYLE_RE, "", src, flags=re.S)
-page = re.sub(SCRIPT_RE, "", page, flags=re.S)
+page = re.sub(SCRIPT_RE, drop_movable_script, page, flags=re.S)
 
 if "<style" in page:
     fail("a <style> block survived removal")
+if page.count("application/ld+json") != src.count("application/ld+json"):
+    fail("structured-data script block changed")
+if page.count("<script") != src.count("<script") - len(script_blocks):
+    fail("script tag count does not add up")
 
 LINK = '<link rel="stylesheet" href="/site.css">\n'
 SCRIPT = '<script src="/site.js" defer></script>\n'
@@ -116,4 +140,5 @@ PAGE.write_text(page, encoding="utf-8")
 
 print("index.html %d -> %d bytes" % (len(src), len(page)))
 print("site.css %d bytes, site.js %d bytes" % (len(css), len(js)))
-print("style blocks: %d, script blocks: %d" % (len(style_blocks), len(script_blocks)))
+print("moved style blocks: %d, script blocks: %d" % (len(style_blocks), len(script_blocks)))
+print("JSON-LD blocks kept: %d" % page.count("application/ld+json"))
