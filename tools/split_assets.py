@@ -26,6 +26,10 @@ def fail(msg):
     sys.exit(1)
 
 
+def squash(text):
+    return re.sub(r"\s+", "", text)
+
+
 src = PAGE.read_text(encoding="utf-8")
 
 # Refuse anything the split would silently change meaning for.
@@ -75,6 +79,13 @@ css = re.sub(
     css,
 )
 
+# Content guarantees, whitespace-insensitive: JS identical, CSS intact
+# (absolutising url() only ever adds a slash).
+if squash(js) != squash("".join(script_blocks)):
+    fail("JS content changed during the split")
+if len(squash(css)) < len(squash("".join(style_blocks))):
+    fail("CSS content lost characters during the split")
+
 page = re.sub(STYLE_RE, "", src, flags=re.S)
 page = re.sub(SCRIPT_RE, "", page, flags=re.S)
 
@@ -96,15 +107,8 @@ else:
 if SCRIPT not in page:
     fail("could not insert the script tag")
 
-# Structural guarantee: the page must get smaller, and every byte removed must
-# have landed in the two new files.
 if len(page) >= len(src):
     fail("page did not shrink: %d bytes" % len(page))
-
-removed = len(src) - len(page)
-written = len(css) + len(js) + len(LINK) + len(SCRIPT)
-if abs(removed - written) > 200:
-    fail("bytes do not reconcile: removed %d, wrote %d" % (removed, written))
 
 CSS_OUT.write_text(css, encoding="utf-8")
 JS_OUT.write_text(js, encoding="utf-8")
@@ -113,4 +117,3 @@ PAGE.write_text(page, encoding="utf-8")
 print("index.html %d -> %d bytes" % (len(src), len(page)))
 print("site.css %d bytes, site.js %d bytes" % (len(css), len(js)))
 print("style blocks: %d, script blocks: %d" % (len(style_blocks), len(script_blocks)))
-print("removed %d, wrote %d" % (removed, written))
