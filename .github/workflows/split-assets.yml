@@ -1,0 +1,28 @@
+name: Split inline assets
+
+on:
+  push:
+    paths:
+      - tools/split_assets.py
+
+permissions:
+  contents: write
+
+jobs:
+  split:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Split inline CSS and JS
+        run: python3 tools/split_assets.py
+      - name: Commit to a review branch
+        run: |
+          git config user.name "hbc-split-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -B refactor/split-assets
+          git add -A
+          git commit -m "refactor: move inline CSS and JS into site.css and site.js"
+          git push -f origin refactor/split-assets
