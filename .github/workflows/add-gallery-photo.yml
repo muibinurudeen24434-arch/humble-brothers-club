@@ -1,0 +1,72 @@
+name: Add a gallery photo
+
+# A member opens an issue from the "Add a gallery photo" template, drags a photo
+# into it and writes the caption. This run turns that into the 480 px / full WebP
+# pair and one entry in gallery-data.js, then commits to main so Pages rebuilds.
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: add-gallery-photo
+  cancel-in-progress: false
+
+jobs:
+  add-photo:
+    if: >-
+      github.event.issue.state == 'open' &&
+      startsWith(github.event.issue.title, '[photo]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Pillow
+        run: pip install --quiet "pillow>=10"
+
+      - name: Build the entry and the images
+        id: add
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_AUTHOR_ASSOCIATION: ${{ github.event.issue.author_association }}
+        run: python tools/add_gallery_photo.py
+
+      - name: Commit and push
+        if: steps.add.outputs.added == 'true'
+        env:
+          LABEL: ${{ steps.add.outputs.label }}
+        run: |
+          set -e
+          git config user.name "hbc-gallery-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/gallery gallery-data.js
+          git commit -m "gallery: add ${LABEL}"
+          git push
+
+      - name: Reply on the issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          MESSAGE: ${{ steps.add.outputs.message }}
+        run: |
+          if [ -z "$MESSAGE" ]; then
+            MESSAGE="Sorry — this photo could not be published automatically. A club officer will take a look."
+          fi
+          gh issue comment "$ISSUE_NUMBER" --body "$MESSAGE"
+
+      - name: Close the issue
+        if: steps.add.outputs.added == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: gh issue close "$ISSUE_NUMBER"

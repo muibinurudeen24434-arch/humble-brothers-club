@@ -8,7 +8,7 @@ and the gallery photos in `gallery-data.js`, which `site-gallery.js` renders
 into the page. The page references all of them — keep this order when editing:
 
 ```html
-<link rel="stylesheet" href="/site.css?v=4">          <!-- in <head> -->
+<link rel="stylesheet" href="/site.css?v=5">          <!-- in <head> -->
 
 <script src="/gallery-data.js?v=3"></script>          <!-- before </body> -->
 <script src="/site-gallery.js?v=2"></script>
@@ -54,6 +54,45 @@ All photos are served as a 480 px and a full-width WebP pair picked by
 `srcset`/`sizes`, so don't add plain `<img src="….jpg">` tags by hand. The
 original JPEGs stay in `assets/members/` as sources; they are not loaded by the
 page.
+
+## Members add photos themselves
+A member can put a photo on the site from a phone without touching any code:
+
+1. Tap **“Members can add a photo to this gallery”** under the gallery, or open
+   <https://github.com/muibinurudeen24434-arch/humble-brothers-club/issues/new?template=add-photo.md>.
+2. Drag the photo into the issue, write a short label and a caption, submit.
+
+One photo per issue. `.github/workflows/add-gallery-photo.yml` then downloads
+the photo, writes `assets/gallery/<slug>.jpg` plus the 480 px and full-width
+WebP pair, adds one entry at the top of `gallery-data.js`, commits to `main`
+(so Pages republishes), replies on the issue and closes it. The site updates a
+minute or two later.
+
+Only an issue opened by someone with access to the repository is published
+(`OWNER`, `MEMBER` or `COLLABORATOR`). Add a member once under
+**Settings → Collaborators → Add people**; the **Triage** role is enough — the
+workflow commits with its own token, so the member never needs push access to
+code. Anybody else's issue is left alone and nothing is committed.
+
+To remove a photo, delete its entry from `gallery-data.js` and its three files
+in `assets/gallery/`.
+
+To try the intake without GitHub, point it at any image URL, then undo with
+`git checkout gallery-data.js` and `rm` the new files:
+
+```bash
+ISSUE_TITLE="[photo] Nikkah" ISSUE_AUTHOR_ASSOCIATION=OWNER ISSUE_BODY="### Short label
+
+Nikkah · Ikirun
+
+### Caption
+
+Members arrived for the nikkah.
+
+### The photo
+
+![p](https://example.com/photo.jpg)" python tools/add_gallery_photo.py
+```
 
 ## Adding a gallery photo
 No `index.html` edit is needed — add one entry to the array in
