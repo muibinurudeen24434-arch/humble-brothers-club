@@ -10,7 +10,7 @@ into the page. The page references all of them — keep this order when editing:
 ```html
 <link rel="stylesheet" href="/site.css">              <!-- in <head> -->
 
-<script src="/gallery-data.js?v=2"></script>          <!-- before </body> -->
+<script src="/gallery-data.js?v=3"></script>          <!-- before </body> -->
 <script src="/site-gallery.js?v=2"></script>
 <script src="/site.js" defer></script>
 <script src="/gallery-captions.js?v=2" defer></script>
@@ -64,7 +64,7 @@ No `index.html` edit is needed — add one entry to the array in
 ```js
 {
   cls: 'g-item reveal',
-  cat: 'members',                       // executives | members | emblem
+  cat: 'events',                        // events | emblem
   cap: 'The sentence the lightbox shows under the photo.',
   html: '<img src="assets/gallery/nikkah-1-full.webp" ' +
         'srcset="assets/gallery/nikkah-1-480.webp 480w, assets/gallery/nikkah-1-full.webp 1200w" ' +
@@ -77,8 +77,12 @@ No `index.html` edit is needed — add one entry to the array in
 
 Notes:
 - Order in the array is the order on the page.
-- `cat` must match one of the filter buttons (`executives`, `members`,
-  `emblem`), otherwise the photo disappears when that filter is used.
+- `cat` must be `events` (any group or outing photo) or `emblem`. Those are
+the only kinds left in the gallery: the solo portraits were removed, and the
+members and officers are introduced in the Leadership section instead.
+- Only `emblem` has its own filter button, so an `events` photo appears under
+  `All Photos` only. Add a button in the filter bar in `index.html` if a
+  separate Events view is wanted.
 - The `<span class="g-cap">` is the short label over the photo; `cap` is the
   longer text in the lightbox.
 - Keep the `<svg>` with `#i-expand` — it is the icon that appears on hover.
