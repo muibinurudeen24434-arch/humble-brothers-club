@@ -10,16 +10,17 @@ into the page. The page references all of them — keep this order when editing:
 ```html
 <link rel="stylesheet" href="/site.css">              <!-- in <head> -->
 
-<script src="/gallery-data.js"></script>              <!-- before </body> -->
-<script src="/site-gallery.js"></script>
+<script src="/gallery-data.js?v=2"></script>          <!-- before </body> -->
+<script src="/site-gallery.js?v=2"></script>
 <script src="/site.js" defer></script>
 <script src="/gallery-captions.js?v=2" defer></script>
 ```
 
 The two gallery scripts are deliberately **not** deferred: they must run before
 `site.js`, so the tiles are already in the DOM when the lightbox and the reveal
-observers are set up. If you change `gallery-captions.js`, bump its `?v=`, or
-browsers (in-app webviews especially) may keep the cached copy.
+observers are set up. If you change `gallery-data.js`, `site-gallery.js` or
+`gallery-captions.js`, bump its `?v=`, or browsers (in-app webviews especially)
+may keep the cached copy.
 
 Preview locally from the project root:
 ```bash
