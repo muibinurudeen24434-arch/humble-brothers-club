@@ -8,19 +8,18 @@ and the gallery photos in `gallery-data.js`, which `site-gallery.js` renders
 into the page. The page references all of them — keep this order when editing:
 
 ```html
-<link rel="stylesheet" href="/site.css?v=3">          <!-- in <head> -->
+<link rel="stylesheet" href="/site.css?v=4">          <!-- in <head> -->
 
 <script src="/gallery-data.js?v=3"></script>          <!-- before </body> -->
 <script src="/site-gallery.js?v=2"></script>
 <script src="/site.js" defer></script>
-<script src="/gallery-captions.js?v=4" defer></script>
 ```
 
 The two gallery scripts are deliberately **not** deferred: they must run before
 `site.js`, so the tiles are already in the DOM when the lightbox and the reveal
 observers are set up. If you change `gallery-data.js`, `site-gallery.js` or
-`gallery-captions.js`, bump its `?v=`, or browsers (in-app webviews especially)
-may keep the cached copy.
+`site.css`, bump its `?v=`, or browsers (in-app webviews especially) may keep
+the cached copy.
 
 Preview locally from the project root:
 ```bash
@@ -33,7 +32,6 @@ python -m http.server 8000    # then open http://127.0.0.1:8000
 - `site.js` — header, menu, reveal-on-scroll, hero parallax, lightbox
 - `gallery-data.js` — one object per gallery photo
 - `site-gallery.js` — builds the gallery tiles from `gallery-data.js`
-- `gallery-captions.js` — shows each photo's short caption permanently
 - `og-anniversary.jpg`, `og-banner.jpg`, `og-image.jpg` — social preview images
 - `tools/` — photo and asset helpers
 
@@ -85,23 +83,17 @@ members and officers are introduced in the Leadership section instead.
   `index.html` too, or the photo shows only under `All Photos`.
 - The `<span class="g-cap">` is the short label over the photo; `cap` is the
   longer text in the lightbox.
-- Keep the `<svg>` with `#i-expand` — it is the icon that appears on hover.
+- Keep the `<svg>` with `#i-expand` — it is the small icon before the label.
+- The `<span class="g-cap">` is styled by `site.css` as a solid bar under the
+  photo; nothing else is needed to show it.
 - Upload the `.webp` files first (GitHub's web upload works from a phone), then
   edit `gallery-data.js`.
 
 ## Gallery captions
 Each tile is a photo with a solid caption bar underneath, not an overlay, so
-the photo is never covered and the emblem is never clipped. The bar's look
-(padding, colour, type size, icon) is in the gallery block of `site.css`;
-`gallery-captions.js` only stops a stale cached rule from hiding it.
-
-## Editing through GitHub only (optional)
-`.github/workflows/apply-captions.yml` runs `tools/apply_captions.py` on a
-GitHub runner whenever that script changes. It exists only to repair or
-version the captions `<script>` tag inside the large `index.html`, which is
-awkward to edit through the GitHub API. It is idempotent, changes nothing when
-the tag is already correct, and both files can be deleted if you prefer no
-automation.
+the photo is never covered and the emblem is never clipped. Everything about
+the bar (padding, colour, type size, icon) is in the gallery block of
+`site.css`; there is no extra caption script to keep in step.
 
 ## Not published
 `members folders/` (source photos and hand-written member notes) and

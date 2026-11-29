@@ -288,7 +288,7 @@ h2.section-title{font-size:clamp(1.9rem,3.6vw,2.85rem);letter-spacing:-.01em}
 .hero-wm svg{width:100%;height:100%;display:block}
 .hero-inner{display:grid;grid-template-columns:1.06fr .94fr;gap:clamp(36px,5vw,72px);align-items:center;padding:clamp(64px,8vw,110px) 0 clamp(70px,9vw,120px)}
 .hero-emblem-row{display:flex;align-items:center;gap:14px;margin-bottom:26px}
-.hero-emblem{width:74px;height:74px;border-radius:50%;border:2px solid var(--gold);background:#fff;padding:5px;box-shadow:0 0 0 6px rgba(200,162,74,.20)}
+.hero-emblem{width:74px;height:74px;flex:0 0 auto;aspect-ratio:1/1;border-radius:50%;border:2px solid var(--gold);background:#fff;padding:5px;box-shadow:0 0 0 6px rgba(200,162,74,.20)}
 .hero-emblem-row .tag{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-light);line-height:1.9}
 .hero-emblem-row .tag b{display:block;font-size:.8rem;letter-spacing:.42em;color:#fff;font-weight:600}
 h1.hero-title{font-size:clamp(2.7rem,5.6vw,4.4rem);font-weight:600;color:#fff;letter-spacing:-.022em;line-height:1.04}
@@ -595,15 +595,6 @@ h1.hero-title .thin{display:block;font-size:.38em;font-weight:500;letter-spacing
 .events-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
 .events-head h3{color:#fff;font-size:clamp(1.4rem,2.4vw,1.8rem)}
 .events-head p{color:rgba(255,255,255,.65);font-size:.95rem;margin-top:6px}
-.event-empty{
-  border:1.5px dashed rgba(200,162,74,.45);border-radius:var(--radius);background:rgba(255,255,255,.03);
-  padding:clamp(28px,4vw,44px);display:flex;gap:22px;align-items:center;flex-wrap:wrap;
-}
-.event-empty .ico{width:62px;height:62px;flex:none;border-radius:50%;border:1.5px solid var(--line-gold);display:grid;place-items:center;color:var(--gold)}
-.event-empty .ico svg{width:26px;height:26px}
-.event-empty h4{color:#fff;font-size:1.15rem;margin-bottom:6px}
-.event-empty p{color:rgba(255,255,255,.65);font-size:.94rem;max-width:56ch}
-.event-empty .btn{margin-left:auto}
 .events-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .event-card{border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:clamp(18px,2vw,24px);background:rgba(255,255,255,.045);display:flex;flex-direction:column;gap:9px}
 .event-card .event-tag{display:inline-flex;align-items:center;gap:8px;font-size:.62rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
@@ -639,7 +630,7 @@ h1.hero-title .thin{display:block;font-size:.38em;font-weight:500;letter-spacing
   width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center;display:block;border-radius:0;
   background:var(--cream-deep);padding:0;box-shadow:none;
 }
-.g-item[data-cat="emblem"] img{object-fit:contain;background:var(--paper);padding:26px}
+.g-item[data-cat="emblem"] img{object-fit:contain;background:var(--paper);padding:24px}
 .g-cap{
   margin:0;padding:12px 14px;color:var(--ink);
   font-size:.79rem;font-weight:600;line-height:1.4;letter-spacing:0;text-transform:none;
@@ -860,7 +851,6 @@ html.js .reveal[data-delay="5"]{transition-delay:.35s}
   .hero-card figcaption{font-size:.52rem;letter-spacing:.16em;padding:0 8px 10px}
   .hero-badge{top:-16px;right:8px;font-size:.5rem;padding:8px 12px}
   .footer-grid{grid-template-columns:1fr}
-  .event-empty .btn{margin-left:0}
   .scroll-cue{display:block}
   .section{padding:64px 0}
   .brand-name{font-size:.94rem}
