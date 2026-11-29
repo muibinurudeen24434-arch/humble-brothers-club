@@ -8,12 +8,12 @@ and the gallery photos in `gallery-data.js`, which `site-gallery.js` renders
 into the page. The page references all of them — keep this order when editing:
 
 ```html
-<link rel="stylesheet" href="/site.css?v=2">          <!-- in <head> -->
+<link rel="stylesheet" href="/site.css?v=3">          <!-- in <head> -->
 
 <script src="/gallery-data.js?v=3"></script>          <!-- before </body> -->
 <script src="/site-gallery.js?v=2"></script>
 <script src="/site.js" defer></script>
-<script src="/gallery-captions.js?v=3" defer></script>
+<script src="/gallery-captions.js?v=4" defer></script>
 ```
 
 The two gallery scripts are deliberately **not** deferred: they must run before
@@ -90,10 +90,10 @@ members and officers are introduced in the Leadership section instead.
   edit `gallery-data.js`.
 
 ## Gallery captions
-`site.css` keeps `.g-cap` hidden until hover, so on a desktop the photos looked
-uncaptioned; `gallery-captions.js` overrides that and shows the label
-permanently. To change how the band looks (height, gradient strength, type
-size), edit the rules in that file rather than fighting `site.css`.
+Each tile is a photo with a solid caption bar underneath, not an overlay, so
+the photo is never covered and the emblem is never clipped. The bar's look
+(padding, colour, type size, icon) is in the gallery block of `site.css`;
+`gallery-captions.js` only stops a stale cached rule from hiding it.
 
 ## Editing through GitHub only (optional)
 `.github/workflows/apply-captions.yml` runs `tools/apply_captions.py` on a

@@ -1,12 +1,9 @@
 /* Gallery captions - Humble Brothers' Club, Ikirun
  *
- * The page already renders a short caption inside every gallery tile
- * (<span class="g-cap">), but site.css holds it at opacity:0 and only reveals
- * it on hover, so on a desktop the photos look uncaptioned. Touch devices
- * already show it permanently.
- *
- * This file makes those existing captions permanently visible instead of
- * printing a second caption on top of them. Nothing is added to the DOM; the
+ * Every gallery tile carries a short caption in its <span class="g-cap">,
+ * now a solid bar beneath the photo rather than an overlay on it. This file
+ * only guarantees that the bar stays visible if an older stylesheet is cached;
+ * the look of the bar lives in site.css. Nothing is added to the DOM, and the
  * long caption still comes from data-cap in the lightbox.
  */
 (function () {
@@ -21,11 +18,8 @@
     var style = document.createElement('style');
     style.id = STYLE_ID;
     style.textContent = [
-      /* show the caption that is already in the markup */
+      /* never let a cached rule hide the bar */
       '.g-item .g-cap{opacity:1!important;transform:none!important}',
-      '.g-item:hover .g-cap,.g-item:focus-visible .g-cap{transform:none!important}',
-      /* legibility over photographs */
-      '.g-item .g-cap{background:linear-gradient(180deg,rgba(7,22,35,0) 0%,rgba(7,22,35,.5) 34%,rgba(7,22,35,.94) 100%)!important;color:#fff!important}',
       /* a tile without a caption is just a photo */
       '.g-item:not(:has(.g-cap))::after{content:none}'
     ].join('\n');
