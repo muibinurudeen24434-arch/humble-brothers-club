@@ -8,12 +8,12 @@ and the gallery photos in `gallery-data.js`, which `site-gallery.js` renders
 into the page. The page references all of them — keep this order when editing:
 
 ```html
-<link rel="stylesheet" href="/site.css">              <!-- in <head> -->
+<link rel="stylesheet" href="/site.css?v=2">          <!-- in <head> -->
 
 <script src="/gallery-data.js?v=3"></script>          <!-- before </body> -->
 <script src="/site-gallery.js?v=2"></script>
 <script src="/site.js" defer></script>
-<script src="/gallery-captions.js?v=2" defer></script>
+<script src="/gallery-captions.js?v=3" defer></script>
 ```
 
 The two gallery scripts are deliberately **not** deferred: they must run before
@@ -80,9 +80,9 @@ Notes:
 - `cat` must be `events` (any group or outing photo) or `emblem`. Those are
 the only kinds left in the gallery: the solo portraits were removed, and the
 members and officers are introduced in the Leadership section instead.
-- Only `emblem` has its own filter button, so an `events` photo appears under
-  `All Photos` only. Add a button in the filter bar in `index.html` if a
-  separate Events view is wanted.
+- The filter bar has one button per `cat` (`events`, `emblem`); the `All
+  Photos` button shows everything. If a new category is used, add its button in
+  `index.html` too, or the photo shows only under `All Photos`.
 - The `<span class="g-cap">` is the short label over the photo; `cap` is the
   longer text in the lightbox.
 - Keep the `<svg>` with `#i-expand` — it is the icon that appears on hover.

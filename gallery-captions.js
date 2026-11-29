@@ -25,7 +25,7 @@
       '.g-item .g-cap{opacity:1!important;transform:none!important}',
       '.g-item:hover .g-cap,.g-item:focus-visible .g-cap{transform:none!important}',
       /* legibility over photographs */
-      '.g-item .g-cap{background:linear-gradient(180deg,rgba(7,22,35,0) 0%,rgba(7,22,35,.9) 72%)!important;color:#fff!important}',
+      '.g-item .g-cap{background:linear-gradient(180deg,rgba(7,22,35,0) 0%,rgba(7,22,35,.5) 34%,rgba(7,22,35,.94) 100%)!important;color:#fff!important}',
       /* a tile without a caption is just a photo */
       '.g-item:not(:has(.g-cap))::after{content:none}'
     ].join('\n');
