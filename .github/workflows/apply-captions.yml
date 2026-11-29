@@ -1,4 +1,4 @@
-name: Apply gallery caption tag
+name: Keep the page head and caption tag in order
 
 on:
   push:
@@ -16,16 +16,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
-      - name: Insert the script tag
+      - name: Repair the head of index.html
         run: python3 tools/apply_captions.py
       - name: Commit if the page changed
         run: |
-          git config user.name "hbc-caption-bot"
+          git config user.name "hbc-site-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add index.html
           if git diff --cached --quiet; then
             echo "Nothing to commit."
           else
-            git commit -m "feat(gallery): load gallery-captions.js so captions show under photos"
+            git commit -m "chore(site): keep the Organization logo and favicon links current"
             git push
           fi
