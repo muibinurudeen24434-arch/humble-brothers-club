@@ -61,17 +61,23 @@ document.documentElement.classList.add('js');
   sections.forEach(function(s){ sectionObserver.observe(s); });
 
   /* ---------- reveal on scroll ---------- */
-  var revealEls = document.querySelectorAll('.reveal');
-  if(prefersReduced || !('IntersectionObserver' in window)){
-    revealEls.forEach(function(el){ el.classList.add('in'); });
-  } else {
-    var revealObs = new IntersectionObserver(function(entries, obs){
-      entries.forEach(function(en){
-        if(en.isIntersecting){ en.target.classList.add('in'); obs.unobserve(en.target); }
-      });
-    }, {threshold:0.12, rootMargin:'0px 0px -36px 0px'});
+  var revealObs = null;
+  function observeReveals(){
+    var revealEls = document.querySelectorAll('.reveal:not(.in)');
+    if(prefersReduced || !('IntersectionObserver' in window)){
+      revealEls.forEach(function(el){ el.classList.add('in'); });
+      return;
+    }
+    if(!revealObs){
+      revealObs = new IntersectionObserver(function(entries, obs){
+        entries.forEach(function(en){
+          if(en.isIntersecting){ en.target.classList.add('in'); obs.unobserve(en.target); }
+        });
+      }, {threshold:0.12, rootMargin:'0px 0px -36px 0px'});
+    }
     revealEls.forEach(function(el){ revealObs.observe(el); });
   }
+  observeReveals();
 
   /* ---------- hero parallax ---------- */
   var heroSection = document.getElementById('home');
@@ -89,20 +95,26 @@ document.documentElement.classList.add('js');
 
   /* ---------- gallery filter ---------- */
   var filterBtns = document.querySelectorAll('.filter-btn');
-  var gItems = Array.prototype.slice.call(document.querySelectorAll('.g-item'));
+  var activeFilter = 'all';
+  function getGalleryItems(){
+    return Array.prototype.slice.call(document.querySelectorAll('.g-item'));
+  }
+  function applyGalleryFilter(f){
+    activeFilter = f || 'all';
+    getGalleryItems().forEach(function(it){
+      var show = (activeFilter === 'all' || it.dataset.cat === activeFilter);
+      it.style.display = show ? '' : 'none';
+      if(show && !prefersReduced){
+        it.classList.remove('in');
+        requestAnimationFrame(function(){ requestAnimationFrame(function(){ it.classList.add('in'); }); });
+      }
+    });
+  }
   filterBtns.forEach(function(btn){
     btn.addEventListener('click', function(){
       filterBtns.forEach(function(b){ b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
       btn.classList.add('active'); btn.setAttribute('aria-selected','true');
-      var f = btn.dataset.filter;
-      gItems.forEach(function(it){
-        var show = (f === 'all' || it.dataset.cat === f);
-        it.style.display = show ? '' : 'none';
-        if(show && !prefersReduced){
-          it.classList.remove('in');
-          requestAnimationFrame(function(){ requestAnimationFrame(function(){ it.classList.add('in'); }); });
-        }
-      });
+      applyGalleryFilter(btn.dataset.filter);
     });
   });
 
@@ -114,10 +126,11 @@ document.documentElement.classList.add('js');
   var lbClose = document.getElementById('lbClose');
   var lbPrev = document.getElementById('lbPrev');
   var lbNext = document.getElementById('lbNext');
+  var masonry = document.getElementById('masonry') || document.querySelector('.masonry');
   var current = 0, visible = [], lastFocus = null;
 
   function visibleItems(){
-    return gItems.filter(function(it){ return it.style.display !== 'none'; });
+    return getGalleryItems().filter(function(it){ return it.style.display !== 'none'; });
   }
   function render(){
     var item = visible[current];
@@ -148,7 +161,18 @@ document.documentElement.classList.add('js');
     current = (current + d + visible.length) % visible.length;
     render();
   }
-  gItems.forEach(function(it){ it.addEventListener('click', function(){ openLb(it); }); });
+  if(masonry){
+    masonry.addEventListener('click', function(e){
+      var item = e.target.closest('.g-item');
+      if(item && masonry.contains(item)){ openLb(item); }
+    });
+  }
+  document.addEventListener('hbc:content-updated', function(e){
+    observeReveals();
+    if(e && e.detail && e.detail.galleryChanged){
+      applyGalleryFilter(activeFilter);
+    }
+  });
   lbClose.addEventListener('click', closeLb);
   lbPrev.addEventListener('click', function(){ step(-1); });
   lbNext.addEventListener('click', function(){ step(1); });

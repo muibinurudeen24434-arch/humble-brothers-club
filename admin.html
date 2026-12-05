@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0B1F33">
+<title>Officer Admin Portal | Humble Brothers' Club, Ikirun</title>
+<link rel="icon" href="/favicon.ico?v=4" sizes="any">
+<link rel="icon" type="image/png" href="/favicon-192.png?v=4" sizes="192x192">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/admin.css?v=1">
+</head>
+<body>
+
+<header class="admin-header">
+  <div class="admin-header-inner">
+    <a class="admin-brand" href="/">
+      <img src="/favicon-192.png" alt="Humble Brothers' Club Emblem">
+      <span class="admin-brand-text">
+        <strong>Humble Brothers&rsquo; Club</strong>
+        <span>Officer Admin Portal</span>
+      </span>
+    </a>
+    <div class="admin-header-actions">
+      <span id="officerEmail" class="user-pill hidden"></span>
+      <a href="/" class="btn btn-outline-light btn-sm" target="_blank" rel="noopener">View Live Site &#8599;</a>
+      <button id="signOutBtn" type="button" class="btn btn-gold btn-sm hidden">Sign Out</button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== SETUP VIEW (shown only if Supabase URL/Key is not configured yet) ===== -->
+<section id="setupView" class="center-wrap hidden">
+  <div class="auth-card">
+    <div class="auth-head">
+      <img src="/favicon-192.png" alt="Club Emblem">
+      <h1>Connect Club Database</h1>
+      <p>Complete this one-time free Supabase setup so officers can sign in with email &amp; password.</p>
+    </div>
+    <div class="notice-box info">
+      <strong>Quick 3-Minute Setup:</strong>
+      <ol class="setup-steps">
+        <li>Create a free project on <strong>supabase.com</strong> and disable public sign-ups under <em>Authentication &rarr; Providers &rarr; Email</em>.</li>
+        <li>Open <em>SQL Editor</em> in Supabase, paste the contents of <code>tools/supabase-setup.sql</code>, and click <strong>Run</strong>.</li>
+        <li>Create your officer login under <em>Authentication &rarr; Users &rarr; Add user</em>.</li>
+        <li>Copy your <strong>Project URL</strong> and <strong>anon public key</strong> from <em>Project Settings &rarr; Data API</em> into <code>supabase-config.js</code> (or test right here below).</li>
+      </ol>
+    </div>
+    <form id="localConfigForm" class="form-stack">
+      <div class="field">
+        <label for="cfgUrl">Supabase Project URL</label>
+        <input type="url" id="cfgUrl" placeholder="https://xxxxxxxxxxxx.supabase.co" required>
+      </div>
+      <div class="field">
+        <label for="cfgKey">Supabase Anon Public Key</label>
+        <input type="text" id="cfgKey" placeholder="eyJhbGciOi..." required>
+      </div>
+      <button type="submit" class="btn btn-primary">Save &amp; Continue to Login</button>
+    </form>
+  </div>
+</section>
+
+<!-- ===== LOGIN VIEW ===== -->
+<section id="loginView" class="center-wrap hidden">
+  <div class="auth-card">
+    <div class="auth-head">
+      <img src="/favicon-192.png" alt="Club Emblem">
+      <h1>Officer Sign In</h1>
+      <p>Sign in to add or update gallery photos, members, leadership, and club events.</p>
+    </div>
+    <div id="loginError" class="notice-box err hidden" role="alert"></div>
+    <form id="loginForm" class="form-stack">
+      <div class="field">
+        <label for="loginEmail">Officer Email</label>
+        <input type="email" id="loginEmail" autocomplete="email" placeholder="officer@example.com" required>
+      </div>
+      <div class="field">
+        <label for="loginPassword">Password</label>
+        <div class="pw-wrap">
+          <input type="password" id="loginPassword" autocomplete="current-password" placeholder="Enter your password" required>
+          <button type="button" id="togglePwBtn" class="pw-toggle">Show</button>
+        </div>
+      </div>
+      <button type="submit" id="loginSubmitBtn" class="btn btn-primary">Sign In to Admin Portal</button>
+      <a href="/" class="btn btn-outline">&larr; Back to Website</a>
+    </form>
+  </div>
+</section>
+
+<!-- ===== DASHBOARD VIEW ===== -->
+<main id="dashboardView" class="dashboard hidden">
+  <div id="importBanner" class="import-banner hidden">
+    <div>
+      <h2>Import Existing Website Content</h2>
+      <p>Your club database is currently empty. Import the 7 Executive Officers, 16 Distinguished Members, 2 Club Events, and 3 Gallery Photos currently on the website in one click so you can edit or manage them here.</p>
+    </div>
+    <button type="button" id="importBaselineBtn" class="btn btn-gold">Import Current Site Data</button>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Website sections">
+    <button type="button" class="tab-btn active" data-tab="gallery" role="tab" aria-selected="true">
+      Gallery Photos <span class="tab-count" id="count-gallery">0</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="leadership" role="tab" aria-selected="false">
+      Club Leadership <span class="tab-count" id="count-leadership">0</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="members" role="tab" aria-selected="false">
+      Distinguished Members <span class="tab-count" id="count-members">0</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="events" role="tab" aria-selected="false">
+      Club Events <span class="tab-count" id="count-events">0</span>
+    </button>
+  </div>
+
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <input type="search" id="searchInput" class="search-input" placeholder="Search items...">
+    </div>
+    <button type="button" id="addNewBtn" class="btn btn-primary">+ Add Gallery Photo</button>
+  </div>
+
+  <div id="itemsContainer" class="items-grid"></div>
+</main>
+
+<!-- ===== ADD / EDIT MODAL ===== -->
+<div id="editorModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="modalTitle">Add Item</h2>
+      <button type="button" id="closeModalBtn" class="btn btn-outline btn-sm" aria-label="Close modal">&#10005;</button>
+    </div>
+    <form id="editorForm">
+      <div class="modal-body form-stack" id="modalFields"></div>
+      <div class="modal-foot">
+        <button type="button" id="cancelModalBtn" class="btn btn-outline">Cancel</button>
+        <button type="submit" id="saveItemBtn" class="btn btn-primary">Save &amp; Publish</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/supabase-config.js?v=1"></script>
+<script src="/admin.js?v=1"></script>
+</body>
+</html>
+
