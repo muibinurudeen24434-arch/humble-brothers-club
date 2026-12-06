@@ -3,3 +3,6 @@
 /members folders/
 # Local archives of private member notes; never publish.
 /backups/
+# Python bytecode from local tooling.
+__pycache__/
+*.pyc

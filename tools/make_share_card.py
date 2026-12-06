@@ -168,7 +168,7 @@ def main() -> int:
     draw.line([(x, 372), (x + 118, 372)], fill=GOLD, width=2)
 
     motto = font(SERIF_ITALIC, 29)
-    draw.text((x, 418), "\u201cHumble, ko ni baje.\u201d", font=motto, fill=(255, 255, 255, 220), anchor="ls")
+    draw.text((x, 418), "\u201cHumble, Progress, humble, ko ni baje.\u201d", font=motto, fill=(255, 255, 255, 220), anchor="ls")
 
     footer = font(SANS, 18)
     tracked_text(draw, (x, 552), "TENTH ANNIVERSARY  ·  30 OCTOBER 2026", footer, (255, 255, 255, 150), 3.4)
