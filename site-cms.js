@@ -44,14 +44,17 @@
 
   function fetchTable(cfg, table, order) {
     var endpoint = cfg.url + "/rest/v1/" + table + "?select=*&order=" + encodeURIComponent(order);
+    var headers = {
+      apikey: cfg.anonKey,
+      Accept: "application/json"
+    };
+    if (cfg.anonKey.split(".").length === 3) {
+      headers.Authorization = "Bearer " + cfg.anonKey;
+    }
     return fetch(endpoint, {
       method: "GET",
       cache: "no-store",
-      headers: {
-        apikey: cfg.anonKey,
-        Authorization: "Bearer " + cfg.anonKey,
-        Accept: "application/json"
-      }
+      headers: headers
     }).then(function (res) {
       if (!res.ok) throw new Error(table + " HTTP " + res.status);
       return res.json();

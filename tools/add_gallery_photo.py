@@ -146,7 +146,7 @@ def download(url: str) -> bytes:
 
 def main() -> None:
     try:
-        from PIL import Image
+        from PIL import Image, ImageOps
     except ImportError:
         fail("Pillow is missing on the runner; check the workflow's pip step.")
 
@@ -182,6 +182,10 @@ def main() -> None:
         data = download(url)
         image = Image.open(io.BytesIO(data))
         image.load()
+        # Phone cameras store the sensor reading plus an EXIF Orientation tag
+        # instead of rotating the pixels, so apply that rotation before the
+        # WebP conversion or portrait photos arrive lying on their side.
+        image = ImageOps.exif_transpose(image)
         image = image.convert("RGB")
     except Exception as exc:  # noqa: BLE001 - report anything to the issue
         fail(f"The photo could not be read ({type(exc).__name__}). Try posting it again as a JPG or PNG.")

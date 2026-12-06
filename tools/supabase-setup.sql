@@ -55,7 +55,11 @@ create table if not exists public.club_gallery (
   created_at timestamptz not null default now()
 );
 
--- 2. Enable Row Level Security (RLS) ------------------------------------------
+-- 2. Table Privileges & Row Level Security (RLS) -----------------------------
+
+grant usage on schema public to anon, authenticated;
+grant select on public.club_leadership, public.club_members, public.club_events, public.club_gallery to anon;
+grant select, insert, update, delete on public.club_leadership, public.club_members, public.club_events, public.club_gallery to authenticated;
 
 alter table public.club_leadership enable row level security;
 alter table public.club_members enable row level security;
