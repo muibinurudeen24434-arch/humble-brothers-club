@@ -102,28 +102,68 @@
     return true;
   }
 
+  var MEMBER_SIZES = "(max-width:380px) 92vw, (max-width:640px) 45vw, (max-width:1040px) 30vw, 23vw";
+
+  function memberKey(name) {
+    return String(name || "").trim().toLowerCase().replace(/\s+/g, " ");
+  }
+
+  function memberCardHtml(item, index) {
+    var delay = (index % 3) + 1;
+    var tel = cleanTel(item.phone);
+    var phoneHtml = tel
+      ? '<a class="member-phone" href="' + esc(tel) + '"><svg width="12" height="12"><use href="#i-phone"/></svg>' + esc(item.phone) + "</a>"
+      : "";
+    return (
+      '<article class="member-card reveal" data-delay="' + delay + '">' +
+        '<div class="member-photo-wrap">' + buildImgTag("member-photo", item, MEMBER_SIZES, "center 20%") + "</div>" +
+        '<div class="member-card-body">' +
+          '<h4 class="member-name">' + esc(item.name) + "</h4>" +
+          '<span class="member-tag">' + esc(item.tag || "Member") + "</span>" +
+          '<p class="member-occ">' + esc(item.occupation || "Member") + "</p>" +
+          phoneHtml +
+        "</div>" +
+      "</article>"
+    );
+  }
+
+  /* Merge published records with the static roll instead of replacing it.
+     A partially-populated CMS table (for example, one newly added member)
+     must never hide the rest of the brotherhood. Records that match a
+     static card update it in place; new records are appended to the grid. */
   function renderMembers(rows) {
     var grid = document.querySelector("#members-roll .members-grid");
     if (!grid || !Array.isArray(rows) || !rows.length) return false;
-    var sizes = "(max-width:380px) 92vw, (max-width:640px) 45vw, (max-width:1040px) 30vw, 23vw";
-    grid.innerHTML = rows.map(function (item, i) {
-      var delay = (i % 3) + 1;
-      var tel = cleanTel(item.phone);
-      var phoneHtml = tel
-        ? '<a class="member-phone" href="' + esc(tel) + '"><svg width="12" height="12"><use href="#i-phone"/></svg>' + esc(item.phone) + "</a>"
-        : "";
-      return (
-        '<article class="member-card reveal" data-delay="' + delay + '">' +
-          '<div class="member-photo-wrap">' + buildImgTag("member-photo", item, sizes, "center 20%") + "</div>" +
-          '<div class="member-card-body">' +
-            '<h4 class="member-name">' + esc(item.name) + "</h4>" +
-            '<span class="member-tag">' + esc(item.tag || "Member") + "</span>" +
-            '<p class="member-occ">' + esc(item.occupation || "Member") + "</p>" +
-            phoneHtml +
-          "</div>" +
-        "</article>"
-      );
-    }).join("");
+
+    var byName = {};
+    Array.prototype.forEach.call(grid.querySelectorAll(".member-card"), function (card) {
+      var nameEl = card.querySelector(".member-name");
+      if (nameEl) byName[memberKey(nameEl.textContent)] = card;
+    });
+
+    var appended = 0;
+    rows.forEach(function (item) {
+      var key = memberKey(item.name);
+      var card = key ? byName[key] : null;
+
+      if (card) {
+        if (card.nodeType !== 1) return; // duplicate record for an already-appended name
+        var tagEl = card.querySelector(".member-tag");
+        var occEl = card.querySelector(".member-occ");
+        var photoWrap = card.querySelector(".member-photo-wrap");
+        if (tagEl && item.tag) tagEl.textContent = item.tag;
+        if (occEl && item.occupation) occEl.textContent = item.occupation;
+        if (photoWrap && item.photo_url) {
+          photoWrap.innerHTML = buildImgTag("member-photo", item, MEMBER_SIZES, "center 20%");
+        }
+        return;
+      }
+
+      grid.insertAdjacentHTML("beforeend", memberCardHtml(item, appended));
+      appended += 1;
+      if (key) byName[key] = true;
+    });
+
     return true;
   }
 
@@ -195,8 +235,8 @@
 
       var statEl = document.getElementById("stats-member-count");
       if (statEl && (Array.isArray(leaders) && leaders.length || Array.isArray(members) && members.length)) {
-        var leaderCount = Array.isArray(leaders) && leaders.length ? leaders.length : document.querySelectorAll("#leadership .leader-card").length;
-        var memberCount = Array.isArray(members) && members.length ? members.length : document.querySelectorAll("#members-roll .member-card").length;
+        var leaderCount = document.querySelectorAll("#leadership .leader-card").length;
+        var memberCount = document.querySelectorAll("#members-roll .member-card").length;
         statEl.textContent = String(leaderCount + memberCount);
       }
 
