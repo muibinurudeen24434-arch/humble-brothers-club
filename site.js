@@ -260,6 +260,20 @@ document.documentElement.classList.add('js');
       "Message: " + d.message;
   });
 
+  /* ---------- map facade: load the embed only when asked ---------- */
+  var mapBtn = document.getElementById('mapLoadBtn');
+  var mapFacade = document.getElementById('mapFacade');
+  var mapFrame = document.getElementById('mapFrame');
+  if(mapBtn && mapFacade && mapFrame){
+    mapBtn.addEventListener('click', function(){
+      if(!mapFrame.getAttribute('src')){
+        mapFrame.setAttribute('src', mapFrame.getAttribute('data-src'));
+      }
+      mapFacade.classList.add('is-loaded');
+      mapBtn.blur();
+    });
+  }
+
   /* ---------- footer year ---------- */
   document.getElementById('year').textContent = new Date().getFullYear();
 })();

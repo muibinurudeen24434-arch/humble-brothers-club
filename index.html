@@ -214,7 +214,7 @@
     <div class="hero-media" aria-hidden="false">
       <span class="hero-frame-outline" aria-hidden="true"></span>
       <figure class="hero-frame">
-        <img src="assets/members/webp/alhaji-lawal-opeyemi-full.webp" srcset="assets/members/webp/alhaji-lawal-opeyemi-480.webp 480w, assets/members/webp/alhaji-lawal-opeyemi-full.webp 607w" sizes="(max-width:1040px) 92vw, 46vw" alt="Alhaji Lawal R. Opeyemi — Chairman, Humble Brothers' Club Ikirun" fetchpriority="high" style="object-position:center 22.0%">
+        <img src="assets/members/webp/alhaji-lawal-opeyemi-full.webp" srcset="assets/members/webp/alhaji-lawal-opeyemi-480.webp 480w, assets/members/webp/alhaji-lawal-opeyemi-full.webp 607w" sizes="(max-width:1040px) 92vw, 46vw" alt="Alhaji Lawal R. Opeyemi — Chairman, Humble Brothers' Club Ikirun" fetchpriority="high">
       </figure>
       <figure class="hero-card">
         <img src="assets/emblems/club-emblem-640.webp" width="640" height="640" alt="The official emblem of Humble Brothers' Club, Ikirun" loading="lazy" decoding="async">
@@ -424,7 +424,7 @@
       <p class="divider-orn" aria-hidden="true"><svg><use href="#i-orn"/></svg></p>
     </div>
     <div class="leader-grid">
-      <article class="leader-card reveal" data-delay="1">
+      <article class="leader-card leader-card--feature reveal" data-delay="1">
         <div class="leader-photo-wrap">
           <img class="leader-photo" src="assets/members/webp/alhaji-lawal-opeyemi-full.webp" srcset="assets/members/webp/alhaji-lawal-opeyemi-480.webp 480w, assets/members/webp/alhaji-lawal-opeyemi-full.webp 607w" sizes="(max-width:640px) 92vw, (max-width:1040px) 46vw, 30vw" alt="Alhaji Lawal R. Opeyemi — Chairman" loading="lazy" style="object-position:center 45%">
         </div>
@@ -998,7 +998,18 @@
           </div>
         </div>
         <div class="map-wrap reveal" data-delay="3">
-          <iframe src="https://www.google.com/maps?q=Baale%20Street%2C%20Minara%20University%20Road%2C%20Old%20Osogbo%20Road%2C%20Ikirun%2C%20Osun%20State%2C%20Nigeria&amp;z=14&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map showing Baale Street, Minara University Road, Old Osogbo Road, Ikirun — the club's location"></iframe>
+          <div class="map-facade" id="mapFacade">
+            <div class="map-panel">
+              <span class="map-pin" aria-hidden="true"><svg><use href="#i-pin"/></svg></span>
+              <h4>The Club House</h4>
+              <p>Baale Street, Minara University Road,<br>Old Osogbo Road, Ikirun, Osun State.</p>
+              <div class="map-actions">
+                <button type="button" class="btn btn-primary btn-sm" id="mapLoadBtn">Show map</button>
+                <a class="btn btn-dark-outline btn-sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=Baale%20Street%2C%20Minara%20University%20Road%2C%20Old%20Osogbo%20Road%2C%20Ikirun%2C%20Osun%20State%2C%20Nigeria" target="_blank" rel="noopener">Get directions</a>
+              </div>
+            </div>
+            <iframe id="mapFrame" data-src="https://www.google.com/maps?q=Baale%20Street%2C%20Minara%20University%20Road%2C%20Old%20Osogbo%20Road%2C%20Ikirun%2C%20Osun%20State%2C%20Nigeria&amp;z=14&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map showing Baale Street, Minara University Road, Old Osogbo Road, Ikirun — the club's location"></iframe>
+          </div>
         </div>
       </div>
 
